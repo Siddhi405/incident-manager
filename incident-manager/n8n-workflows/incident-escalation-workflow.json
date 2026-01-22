@@ -1,0 +1,117 @@
+{
+  "name": "Incident Escalation Email Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "incident-escalation",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c42e57a5-821b-44d4-8a7e-c261c8029bcd",
+      "name": "Webhook",
+      "webhookId": "736a06a3-aa34-47f7-88d2-d93f03081c2d"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d672ae34-d763-4e1e-87a6-2acfc1f2b1ae",
+              "leftValue": "={{ $json.body.status }}",
+              "rightValue": "ESCALATED",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "88ee00fc-8363-4dff-8f94-15ea68d84604",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "engsiddhi26@gmail.com",
+        "subject": "=Incident Escalated: {{ $json.body.title }}",
+        "message": "=<h2 style=\"color:red;\">🚨 Incident Escalation Alert</h2>  <p><b>Incident ID:</b> {{ $json.body.id }} </p> <p><b>Title:</b> {{ $json.body.title }}</p> <p><b>Severity:</b> {{ $json.body.severity }} </p> <p><b>Status:</b>{{ $json.body.status }}</p> <p><b><p><b>SLA Deadline:</b> {{ $json.body.slaDeadline }} </p>  <hr> <p>Please take immediate action.</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        -96
+      ],
+      "id": "533f6b73-ff1a-4672-96be-663ba35fc668",
+      "name": "Send a message",
+      "webhookId": "5966de0d-540c-4b28-baa4-13dda428b944",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "EILff8jiJfxQfnTP",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "4daef9ea-a4dd-47be-be15-dec6e5e41284",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "85f5588a93097703d420e220e42c9a312090964deb612d08d079add018891c84"
+  },
+  "id": "WngsCQ2uYjn3G-h73lVYF",
+  "tags": []
+}
